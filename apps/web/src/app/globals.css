@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens (plan v3 §19.1–19.2). Brand palette chosen by the owner:
+ *   Forest Black #10251B · Vibrant Lime #C4F25A · Sage #A8C3A0
+ *   Warm Cream #F7F5EA · White #FFFFFF · Gold #D6A84B
+ *
+ * Contrast rule: lime, sage and gold are too light for text on cream or white
+ * (1.2–2:1). Use them only as fills with Forest Black text, or as text/lines on
+ * Forest Black. text-muted, border, success, warning and danger are derived
+ * shades chosen to pass WCAG AA on cream.
+ */
+:root {
+  /* Brand */
+  --forest-black: #10251b;
+  --vibrant-lime: #c4f25a;
+  --sage: #a8c3a0;
+  --warm-cream: #f7f5ea;
+  --white: #ffffff;
+  --gold: #d6a84b;
+
+  /* Semantic */
+  --bg: var(--warm-cream);
+  --surface: var(--white);
+  --surface-raised: var(--white);
+  --surface-sage: var(--sage); /* chips, tags; Forest Black text 8.4:1 */
+  --text: var(--forest-black); /* 14.7:1 on cream */
+  --text-muted: #52625a; /* 5.9:1 on cream */
+  --border: #dce5d5; /* decorative lines only */
+  --border-strong: #52625a; /* form fields: 5.9:1 (needs 3:1) */
+  --primary: var(--forest-black); /* main buttons */
+  --on-primary: var(--vibrant-lime); /* 12.4:1 on Forest Black */
+  --accent: var(--vibrant-lime); /* highlights, active nav: on dark bands or as a fill */
+  --on-accent: var(--forest-black);
+  --dark: var(--forest-black); /* header, hero, footer bands */
+  --on-dark: var(--warm-cream); /* 14.7:1 */
+  --sale: var(--gold); /* sale badge fill */
+  --on-sale: var(--forest-black); /* 7.3:1 on Gold */
+  --success: #2f6b3a; /* 5.9:1 on cream */
+  --warning: #7a5a12; /* 5.8:1 on cream (gold, darkened) */
+  --danger: #b3261e; /* 6.0:1 on cream */
+  --focus: var(--forest-black);
+}
+
+/* Inside Forest Black bands the focus ring and accents switch to lime. */
+@layer components {
+  .band-dark {
+    background: var(--dark);
+    color: var(--on-dark);
+    --focus: var(--vibrant-lime);
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-sage: var(--surface-sage);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-dark: var(--dark);
+  --color-on-dark: var(--on-dark);
+  --color-sale: var(--sale);
+  --color-on-sale: var(--on-sale);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+
+  /* Fonts (plan v3 §19.2): `font-heading`, `font-sans` (body), `font-ui`. */
+  --font-heading: var(--font-outfit), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-ui: var(--font-manrope), var(--font-inter), system-ui, sans-serif;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+
+  --z-header: 40;
+  --z-drawer: 50;
+  --z-dialog: 60;
+  --z-toast: 70;
+}
+
+/* In the base layer so Tailwind utilities (e.g. `font-ui`) can override them. */
+@layer base {
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: 1rem;
+  }
+
+  /* Main headings: Outfit Bold. Section headings: Outfit SemiBold. */
+  h1 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+  }
+
+  /* Visible focus ring everywhere (§12.5). */
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

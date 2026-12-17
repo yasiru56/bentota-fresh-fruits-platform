@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+# photos uploaded while running locally
+storage/
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
