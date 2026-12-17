@@ -1,0 +1,15 @@
+# Dependencies and build output (each app also has its own .gitignore)
+node_modules/
+dist/
+.next/
+coverage/
+
+# Secrets and local settings
+.env*
+!.env.example
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
